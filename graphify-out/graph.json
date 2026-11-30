@@ -1881,9 +1881,9 @@
       "source_file": "app.js",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_extrainsets",
-      "confidence_score": 1.0
+      "target": "app_extrainsets"
     },
     {
       "relation": "contains",
@@ -1911,9 +1911,9 @@
       "source_file": "app.js",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_insetdata",
-      "confidence_score": 1.0
+      "target": "app_insetdata"
     },
     {
       "relation": "contains",
@@ -1921,9 +1921,9 @@
       "source_file": "app.js",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_insetkeys",
-      "confidence_score": 1.0
+      "target": "app_insetkeys"
     },
     {
       "relation": "contains",
@@ -2141,9 +2141,9 @@
       "source_file": "app.js",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_updateinsetcontrols",
-      "confidence_score": 1.0
+      "target": "app_updateinsetcontrols"
     },
     {
       "relation": "contains",
@@ -2202,6 +2202,28 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
+      "source_location": "L192",
+      "weight": 1.0,
+      "source": "app_restore",
+      "target": "trame_newsletter_main_app",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app.js",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "app_state",
+      "target": "trame_newsletter_main_app",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app.js",
       "source_location": "L10",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -2237,9 +2259,9 @@
       "source_file": "app.js",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_updateinsetcontrols",
-      "target": "trame_newsletter_main_app",
-      "confidence_score": 1.0
+      "target": "trame_newsletter_main_app"
     },
     {
       "relation": "calls",
@@ -2270,9 +2292,9 @@
       "source_file": "app.js",
       "source_location": "L76",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_state",
-      "target": "app_insetdata",
-      "confidence_score": 1.0
+      "target": "app_insetdata"
     },
     {
       "relation": "calls",
@@ -2281,9 +2303,9 @@
       "source_file": "app.js",
       "source_location": "L192",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_restore",
-      "target": "app_updateinsetcontrols",
-      "confidence_score": 1.0
+      "target": "app_updateinsetcontrols"
     },
     {
       "relation": "calls",
@@ -2490,9 +2512,9 @@
       "source_file": "app.js",
       "source_location": "L192",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_restore",
-      "target": "app_slice",
-      "confidence_score": 1.0
+      "target": "app_slice"
     },
     {
       "relation": "calls",

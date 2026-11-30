@@ -1,11 +1,11 @@
-# Graph Report - trame_newsletter-main  (2026-11-27)
+# Graph Report - trame_newsletter-main  (2026-11-30)
 
 ## Corpus Check
-- 3 files · ~547,749 words
+- 3 files · ~565,412 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 181 nodes · 344 edges · 12 communities (11 shown, 1 thin omitted)
+- 181 nodes · 346 edges · 12 communities (11 shown, 1 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
@@ -27,10 +27,10 @@
 2. `constructor()` - 20 edges
 3. `prepForXml()` - 17 edges
 4. `render()` - 15 edges
-5. `add()` - 11 edges
-6. `_objectSpread2()` - 10 edges
-7. `addRelationship()` - 10 edges
-8. `$()` - 9 edges
+5. `$()` - 11 edges
+6. `add()` - 11 edges
+7. `_objectSpread2()` - 10 edges
+8. `addRelationship()` - 10 edges
 9. `get()` - 9 edges
 10. `addSection()` - 9 edges
 
@@ -46,7 +46,7 @@
 ## Communities (12 total, 1 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (35): applyLineHeight(), area, backgroundChoices, blocks(), clean(), editors, extraInsets, ids (+27 more)
 
 ### Community 2 - "Community 2"
@@ -100,7 +100,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `ids`, `editors`, `lineHeights` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.09446693657219973 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09716599190283401 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
   _Cohesion score 0.03571428571428571 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**

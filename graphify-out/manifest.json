@@ -1,7 +1,7 @@
 {
   "app.js": {
-    "mtime": 1795769659.0577893,
-    "ast_hash": "ecf079deec06c115fcd4c35289d8c72f",
+    "mtime": 1796023456.0052176,
+    "ast_hash": "2df3a8a6d7b6871d438776754b41206e",
     "semantic_hash": ""
   },
   ".github/workflows/static.yml": {
@@ -10,18 +10,18 @@
     "semantic_hash": ""
   },
   "Newsletter-autonome.html": {
-    "mtime": 1795769713.7526443,
-    "ast_hash": "b9f456bad61242022f310d76ea29661e",
+    "mtime": 1796023456.4552815,
+    "ast_hash": "a4aa5b59f2e8ab7ea19e8b5b542fd397",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1795769713.4196448,
-    "ast_hash": "2e4e813013c83cfe12756ab1d97134b7",
+    "mtime": 1796023455.967279,
+    "ast_hash": "bbc2b6eb963bf739fee98fe1906fd045",
     "semantic_hash": ""
   },
   "indexodl.html": {
-    "mtime": 1790341253.0,
-    "ast_hash": "76c3fef5039c6186dd048f2ee4d47632",
+    "mtime": 1796023456.0046551,
+    "ast_hash": "ea92a65abd396c5d23652231d9858b84",
     "semantic_hash": ""
   },
   "assets/backgrounds/arc-lateral.png": {
@@ -232,6 +232,21 @@
   ".playwright-cli/page-2026-11-27T08-55-15-642Z.yml": {
     "mtime": 1795769715.6432528,
     "ast_hash": "3a390095253985e0b6447a3901e97166",
+    "semantic_hash": ""
+  },
+  ".playwright-cli/page-2026-11-27T09-08-04-964Z.yml": {
+    "mtime": 1795770484.9649029,
+    "ast_hash": "da30b1c5fea9a40030cf23cb5831fbea",
+    "semantic_hash": ""
+  },
+  "output/playwright/photo-link.pdf": {
+    "mtime": 1795770494.9891691,
+    "ast_hash": "e6f60a51bebd14a0a23dce055538518b",
+    "semantic_hash": ""
+  },
+  "output/playwright/photo-link.png": {
+    "mtime": 1795770496.0089288,
+    "ast_hash": "3e012994eda8fcd9d8cedfe7925effb9",
     "semantic_hash": ""
   }
 }
