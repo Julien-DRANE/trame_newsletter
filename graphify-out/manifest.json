@@ -1,7 +1,7 @@
 {
   "app.js": {
-    "mtime": 1796040452.6258962,
-    "ast_hash": "5e8fa48da99686736bbdc0002ed0d55d",
+    "mtime": 1796041551.2798152,
+    "ast_hash": "86f54b7d3547d3d06a5a9fbacf174841",
     "semantic_hash": ""
   },
   ".github/workflows/static.yml": {
@@ -10,8 +10,8 @@
     "semantic_hash": ""
   },
   "Newsletter-autonome.html": {
-    "mtime": 1796040452.9914668,
-    "ast_hash": "3438f790152216f1a8d2c97cef89b13b",
+    "mtime": 1796041551.7069595,
+    "ast_hash": "120f8fad8fea4b5cfba888a9881a7f31",
     "semantic_hash": ""
   },
   "index.html": {
@@ -95,8 +95,8 @@
     "semantic_hash": ""
   },
   "export-docx.js": {
-    "mtime": 1796040339.602774,
-    "ast_hash": "8b1de58b8403fbeb240cea2200f4ff9f",
+    "mtime": 1796041551.2802832,
+    "ast_hash": "fd626981d2606cf95f70f50f5d53e5f1",
     "semantic_hash": ""
   },
   ".playwright-cli/page-2026-11-24T07-22-54-927Z.yml": {

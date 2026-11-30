@@ -171,8 +171,8 @@
 .print-photo-link{display:none}
 @media print{.sheet .print-photo-link{display:block;z-index:1}.conclusion-photos .photo-link{display:block;width:fit-content;justify-self:center}.conclusion-photos .photo-link img{display:block}}
 
-/* Tampon facultatif dans la marge basse, à côté du numéro de page. */
-.sheet .ai-stamp{position:absolute;right:86px;bottom:10px;width:50px;height:46px;object-fit:contain}
+/* Tampon superposé à la dernière page, indépendant de la pagination. */
+.sheet .ai-stamp{position:absolute;right:86px;bottom:10px;width:50px;height:46px;object-fit:contain;z-index:2;pointer-events:none}
 #toggleAiStamp{margin-top:18px;width:100%;cursor:pointer}
 #toggleAiStamp[aria-pressed="true"]{background:#e3eee9;color:#20583d;border-color:#377354;box-shadow:inset 0 0 0 1px #377354}
 
@@ -30556,8 +30556,8 @@ function render(){clearTimeout(timer);updatePhotoControls();area.replaceChildren
  const pendingInsets=s.insets.map(data=>({...data,remaining:data.insetText.trim(),remainingHtml:data.insetTextHtml||undefined,page:Math.min(99,Math.max(1,Number(data.insetPage)||1)),started:false})).filter(data=>data.remaining);
  let page=0;
  do{page++;const sheet=document.createElement('article');sheet.className='sheet';sheet.style.setProperty('--paper',`url("${embeddedBackgrounds[s.pageBackgrounds[page]||s.background]}")`);sheet.innerHTML=logos;area.append(sheet);
- if(page===1){for(const [key,tag,cls] of [['category','div','category'],['title','h1','headline'],['subtitle','p','subtitle']]){if(s.fields[key]){const n=document.createElement(tag);n.className=cls;if(key==='title'){n.innerHTML=clean(s.editors.titleText);if(lineHeights.titleText)applyLineHeight(n,lineHeights.titleText)}else n.textContent=s.fields[key];sheet.append(n)}}const meta=document.createElement('div');meta.className='metadata';meta.textContent=[s.fields.author,s.fields.date].filter(Boolean).join(' | ');sheet.append(meta)}
- const flow=document.createElement('div');flow.className='flow';sheet.append(flow);const bottom=sheet.getBoundingClientRect().top+1058-(s.aiStamp?Math.max(0,Math.round(s.aiStampSize*880/951)-46):0);
+ if(page===1){for(const [key,tag,cls] of [['category','div','category'],['title','h1','headline'],['subtitle','p','subtitle']]){if(s.fields[key]){const n=document.createElement(tag);n.className=cls;if(key==='title'){n.innerHTML=clean(s.editors.titleText);if(lineHeights.titleText)applyLineHeight(n,lineHeights.titleText)}else n.textContent=s.fields[key];sheet.append(n)}}const meta=document.createElement('div');meta.className='metadata';meta.textContent=[s.fields.author,s.fields.date].filter(Boolean).join(' - ');sheet.append(meta)}
+ const flow=document.createElement('div');flow.className='flow';sheet.append(flow);const bottom=sheet.getBoundingClientRect().top+1058;
  let added=0;
  const photos=images[page-1]||[];
  // Try photos after the remaining text, retaining each selected size.
@@ -30703,7 +30703,7 @@ async function buildWordDocument(){
   const canvas=document.createElement('canvas');canvas.width=source.naturalWidth;canvas.height=source.naturalHeight;canvas.getContext('2d').drawImage(source,0,0);
   const data=Uint8Array.from(atob(canvas.toDataURL('image/png').split(',')[1]),c=>c.charCodeAt(0));
   const r=im.getBoundingClientRect(),s=sheet.getBoundingClientRect();
-  return new D.ImageRun({type:'png',data,transformation:{width:r.width,height:r.height},altText:{title:im.alt,description:im.alt,name:im.alt},floating:(im.classList.contains('photo')||im.classList.contains('ai-stamp'))?{horizontalPosition:{relative:D.HorizontalPositionRelativeFrom.PAGE,offset:Math.round((r.left-s.left)*9525)},verticalPosition:{relative:D.VerticalPositionRelativeFrom.PAGE,offset:Math.round((r.top-s.top)*9525)},wrap:{type:D.TextWrappingType.SQUARE},margins:{left:228600,right:228600,top:19050,bottom:76200},allowOverlap:false}:undefined});
+  return new D.ImageRun({type:'png',data,transformation:{width:r.width,height:r.height},altText:{title:im.alt,description:im.alt,name:im.alt},floating:(im.classList.contains('photo')||im.classList.contains('ai-stamp'))?{horizontalPosition:{relative:D.HorizontalPositionRelativeFrom.PAGE,offset:Math.round((r.left-s.left)*9525)},verticalPosition:{relative:D.VerticalPositionRelativeFrom.PAGE,offset:Math.round((r.top-s.top)*9525)},wrap:{type:im.classList.contains('ai-stamp')?D.TextWrappingType.NONE:D.TextWrappingType.SQUARE},margins:{left:228600,right:228600,top:19050,bottom:76200},allowOverlap:im.classList.contains('ai-stamp')}:undefined});
  }
  async function walk(node,sheet){
   if(node.nodeType===3){if(node.textContent.trim())paragraphs.push(new D.Paragraph({children:runs(node)}));return}

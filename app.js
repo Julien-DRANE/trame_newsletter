@@ -110,8 +110,8 @@ function render(){clearTimeout(timer);updatePhotoControls();area.replaceChildren
  const pendingInsets=s.insets.map(data=>({...data,remaining:data.insetText.trim(),remainingHtml:data.insetTextHtml||undefined,page:Math.min(99,Math.max(1,Number(data.insetPage)||1)),started:false})).filter(data=>data.remaining);
  let page=0;
  do{page++;const sheet=document.createElement('article');sheet.className='sheet';sheet.style.setProperty('--paper',`url("assets/backgrounds/${s.pageBackgrounds[page]||s.background}.png")`);sheet.innerHTML=logos;area.append(sheet);
- if(page===1){for(const [key,tag,cls] of [['category','div','category'],['title','h1','headline'],['subtitle','p','subtitle']]){if(s.fields[key]){const n=document.createElement(tag);n.className=cls;if(key==='title'){n.innerHTML=clean(s.editors.titleText);if(lineHeights.titleText)applyLineHeight(n,lineHeights.titleText)}else n.textContent=s.fields[key];sheet.append(n)}}const meta=document.createElement('div');meta.className='metadata';meta.textContent=[s.fields.author,s.fields.date].filter(Boolean).join(' | ');sheet.append(meta)}
- const flow=document.createElement('div');flow.className='flow';sheet.append(flow);const bottom=sheet.getBoundingClientRect().top+1058-(s.aiStamp?Math.max(0,Math.round(s.aiStampSize*880/951)-46):0);
+ if(page===1){for(const [key,tag,cls] of [['category','div','category'],['title','h1','headline'],['subtitle','p','subtitle']]){if(s.fields[key]){const n=document.createElement(tag);n.className=cls;if(key==='title'){n.innerHTML=clean(s.editors.titleText);if(lineHeights.titleText)applyLineHeight(n,lineHeights.titleText)}else n.textContent=s.fields[key];sheet.append(n)}}const meta=document.createElement('div');meta.className='metadata';meta.textContent=[s.fields.author,s.fields.date].filter(Boolean).join(' - ');sheet.append(meta)}
+ const flow=document.createElement('div');flow.className='flow';sheet.append(flow);const bottom=sheet.getBoundingClientRect().top+1058;
  let added=0;
  const photos=images[page-1]||[];
  // Try photos after the remaining text, retaining each selected size.

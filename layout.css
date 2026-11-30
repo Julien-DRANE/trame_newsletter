@@ -64,8 +64,8 @@
 .print-photo-link{display:none}
 @media print{.sheet .print-photo-link{display:block;z-index:1}.conclusion-photos .photo-link{display:block;width:fit-content;justify-self:center}.conclusion-photos .photo-link img{display:block}}
 
-/* Tampon facultatif dans la marge basse, à côté du numéro de page. */
-.sheet .ai-stamp{position:absolute;right:86px;bottom:10px;width:50px;height:46px;object-fit:contain}
+/* Tampon superposé à la dernière page, indépendant de la pagination. */
+.sheet .ai-stamp{position:absolute;right:86px;bottom:10px;width:50px;height:46px;object-fit:contain;z-index:2;pointer-events:none}
 #toggleAiStamp{margin-top:18px;width:100%;cursor:pointer}
 #toggleAiStamp[aria-pressed="true"]{background:#e3eee9;color:#20583d;border-color:#377354;box-shadow:inset 0 0 0 1px #377354}
 
