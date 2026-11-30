@@ -347,7 +347,7 @@
       "label": "schedule()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L179",
+      "source_location": "L180",
       "_origin": "ast",
       "id": "app_schedule",
       "community": 0,
@@ -357,7 +357,7 @@
       "label": "removePageBreak()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L200",
+      "source_location": "L203",
       "_origin": "ast",
       "id": "app_removepagebreak",
       "community": 0,
@@ -367,7 +367,7 @@
       "label": "restore()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L204",
+      "source_location": "L207",
       "_origin": "ast",
       "id": "app_restore",
       "community": 0,
@@ -377,7 +377,7 @@
       "label": "preparePrint()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L211",
+      "source_location": "L214",
       "_origin": "ast",
       "id": "app_prepareprint",
       "community": 0,
@@ -2101,9 +2101,9 @@
       "source_file": "app.js",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_setupinsetrich",
-      "confidence_score": 1.0
+      "target": "app_setupinsetrich"
     },
     {
       "relation": "contains",
@@ -2323,9 +2323,9 @@
       "source_file": "app.js",
       "source_location": "L204",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_restore",
-      "target": "app_setupinsetrich",
-      "confidence_score": 1.0
+      "target": "app_setupinsetrich"
     },
     {
       "relation": "calls",

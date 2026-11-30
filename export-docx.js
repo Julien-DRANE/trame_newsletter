@@ -27,7 +27,7 @@ async function buildWordDocument(){
   const canvas=document.createElement('canvas');canvas.width=source.naturalWidth;canvas.height=source.naturalHeight;canvas.getContext('2d').drawImage(source,0,0);
   const data=Uint8Array.from(atob(canvas.toDataURL('image/png').split(',')[1]),c=>c.charCodeAt(0));
   const r=im.getBoundingClientRect(),s=sheet.getBoundingClientRect();
-  return new D.ImageRun({type:'png',data,transformation:{width:r.width,height:r.height},altText:{title:im.alt,description:im.alt,name:im.alt},floating:im.classList.contains('photo')?{horizontalPosition:{relative:D.HorizontalPositionRelativeFrom.PAGE,offset:Math.round((r.left-s.left)*9525)},verticalPosition:{relative:D.VerticalPositionRelativeFrom.PAGE,offset:Math.round((r.top-s.top)*9525)},wrap:{type:D.TextWrappingType.SQUARE},margins:{left:228600,right:228600,top:19050,bottom:76200},allowOverlap:false}:undefined});
+  return new D.ImageRun({type:'png',data,transformation:{width:r.width,height:r.height},altText:{title:im.alt,description:im.alt,name:im.alt},floating:(im.classList.contains('photo')||im.classList.contains('ai-stamp'))?{horizontalPosition:{relative:D.HorizontalPositionRelativeFrom.PAGE,offset:Math.round((r.left-s.left)*9525)},verticalPosition:{relative:D.VerticalPositionRelativeFrom.PAGE,offset:Math.round((r.top-s.top)*9525)},wrap:{type:D.TextWrappingType.SQUARE},margins:{left:228600,right:228600,top:19050,bottom:76200},allowOverlap:false}:undefined});
  }
  async function walk(node,sheet){
   if(node.nodeType===3){if(node.textContent.trim())paragraphs.push(new D.Paragraph({children:runs(node)}));return}

@@ -1,7 +1,7 @@
 # Graph Report - trame_newsletter-main  (2026-11-30)
 
 ## Corpus Check
-- 3 files · ~565,498 words
+- 3 files · ~580,867 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary

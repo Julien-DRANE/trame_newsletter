@@ -1,7 +1,7 @@
 {
   "app.js": {
-    "mtime": 1796025261.515912,
-    "ast_hash": "4fdb7f852af26fa905b766a93a45f141",
+    "mtime": 1796040452.6258962,
+    "ast_hash": "5e8fa48da99686736bbdc0002ed0d55d",
     "semantic_hash": ""
   },
   ".github/workflows/static.yml": {
@@ -10,13 +10,13 @@
     "semantic_hash": ""
   },
   "Newsletter-autonome.html": {
-    "mtime": 1796025262.0827007,
-    "ast_hash": "9eeb4fee4d701ed1c44c9d81dbfe369e",
+    "mtime": 1796040452.9914668,
+    "ast_hash": "3438f790152216f1a8d2c97cef89b13b",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796025244.4556842,
-    "ast_hash": "3db4cee156c2ea206095bcace44c30b2",
+    "mtime": 1796040452.6134748,
+    "ast_hash": "3aa6a7851b85830d8d405fad8dde3f0f",
     "semantic_hash": ""
   },
   "indexodl.html": {
@@ -95,8 +95,8 @@
     "semantic_hash": ""
   },
   "export-docx.js": {
-    "mtime": 1796025261.5162177,
-    "ast_hash": "c7b430cd1befadb6494f9ae38c1ef3e2",
+    "mtime": 1796040339.602774,
+    "ast_hash": "8b1de58b8403fbeb240cea2200f4ff9f",
     "semantic_hash": ""
   },
   ".playwright-cli/page-2026-11-24T07-22-54-927Z.yml": {
@@ -247,6 +247,11 @@
   "output/playwright/photo-link.png": {
     "mtime": 1795770496.0089288,
     "ast_hash": "3e012994eda8fcd9d8cedfe7925effb9",
+    "semantic_hash": ""
+  },
+  "assets/logos/Tampon_IA_Valid\u00e9_DRANE_d\u00e9tour\u00e9.png": {
+    "mtime": 1796040228.371426,
+    "ast_hash": "60778fac77be3394b5069251031ff540",
     "semantic_hash": ""
   }
 }
