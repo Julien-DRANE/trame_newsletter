@@ -1,11 +1,11 @@
 # Graph Report - trame_newsletter-main  (2026-11-30)
 
 ## Corpus Check
-- 3 files · ~565,412 words
+- 3 files · ~565,498 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 181 nodes · 346 edges · 12 communities (11 shown, 1 thin omitted)
+- 182 nodes · 348 edges · 12 communities (11 shown, 1 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
@@ -46,8 +46,8 @@
 ## Communities (12 total, 1 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.10
-Nodes (35): applyLineHeight(), area, backgroundChoices, blocks(), clean(), editors, extraInsets, ids (+27 more)
+Cohesion: 0.09
+Nodes (36): applyLineHeight(), area, backgroundChoices, blocks(), clean(), editors, extraInsets, ids (+28 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.11
@@ -58,12 +58,12 @@ Cohesion: 0.50
 Nodes (4): getCellWidth(), getSectionPropertiesFor(), resolveAvailableWidth(), textWidthIn()
 
 ### Community 4 - "Community 4"
-Cohesion: 0.22
-Nodes (10): addImage(), _defineProperty(), _objectSpread2(), ownKeys(), patch(), takePath(), toPrimitive(), toPropertyKey() (+2 more)
+Cohesion: 0.17
+Nodes (13): addImage(), _defineProperty(), format(), getMediaData(), _objectSpread2(), ownKeys(), patch(), takePath() (+5 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.12
-Nodes (16): _asyncToGenerator(), buildCachedContentParagraphChild(), buildCachedContentRun(), compile(), format(), getMediaData(), _objectWithoutProperties(), _objectWithoutPropertiesLoose() (+8 more)
+Cohesion: 0.15
+Nodes (13): _asyncToGenerator(), buildCachedContentParagraphChild(), buildCachedContentRun(), compile(), _objectWithoutProperties(), _objectWithoutPropertiesLoose(), pack(), toArrayBuffer() (+5 more)
 
 ### Community 7 - "Community 7"
 Cohesion: 0.50
@@ -100,10 +100,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `ids`, `editors`, `lineHeights` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.09716599190283401 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09487179487179487 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
   _Cohesion score 0.03571428571428571 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.10953058321479374 - nodes in this community are weakly interconnected._
-- **Should `Community 5` be split into smaller, more focused modules?**
-  _Cohesion score 0.125 - nodes in this community are weakly interconnected._

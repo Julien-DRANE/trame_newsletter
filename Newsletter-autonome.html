@@ -210,8 +210,8 @@
         </div>
         <p class="section-title">Encarts latéraux</p>
         <div id="firstInset">
-        <label>Titre de l’encart<input id="insetTitle" maxlength="160" placeholder="À retenir, En pratique…" /></label>
-        <label>Texte de l’encart<textarea id="insetText" rows="6" placeholder="Saisissez le texte complémentaire…"></textarea><span class="field-note">L’encart apparaît dès qu’un texte est saisi. Sa hauteur s’adapte au contenu et le texte de l’article l’entoure.</span></label>
+        <label>Titre de l’encart<input type="hidden" id="insetTitle" /><span class="inset-format"><button type="button" data-inset-italic aria-label="Italique" title="Italique"><em>I</em></button></span><span class="rich-editor" style="display:block;min-height:40px" contenteditable="true" role="textbox" aria-label="Titre de l’encart" data-inset-rich="insetTitle"></span></label>
+        <label>Texte de l’encart<input type="hidden" id="insetText" /><span class="inset-format"><button type="button" data-inset-italic aria-label="Italique" title="Italique"><em>I</em></button></span><span class="rich-editor" style="display:block;min-height:120px" contenteditable="true" role="textbox" aria-label="Texte de l’encart" data-inset-rich="insetText"></span><span class="field-note">L’encart apparaît dès qu’un texte est saisi. Sa hauteur s’adapte au contenu et le texte de l’article l’entoure.</span></label>
         <div class="grid-two">
           <label>Page de début<input id="insetPage" type="number" min="1" max="99" value="1" /></label>
           <label>Côté<select id="insetSide"><option value="right">Droite</option><option value="left">Gauche</option></select></label>
@@ -30438,14 +30438,26 @@ const ids=['category','title','subtitle','author','date','sectionTitle','insetTi
 const editors=['titleText','introText','bodyText','quote'];
 let lineHeights={};
 let extraInsets=[];
-const insetKeys=['insetTitle','insetText','insetPage','insetSide','insetWidth'];
-function insetData(){return [Object.fromEntries(insetKeys.map(key=>[key,$(key).value])),...extraInsets]}
+const insetKeys=['insetTitle','insetText','insetPage','insetSide','insetWidth','insetTitleHtml','insetTextHtml'];
+function insetData(){return [{...Object.fromEntries(insetKeys.filter(key=>!key.endsWith('Html')).map(key=>[key,$(key).value])),...Object.fromEntries(['insetTitle','insetText'].map(key=>[key+'Html',document.querySelector('#firstInset [data-inset-rich='+key+']').innerHTML]))},...extraInsets]}
+function setupInsetRich(panel,data){
+ panel.querySelectorAll('[data-inset-rich]').forEach(editor=>{
+  const key=editor.dataset.insetRich,field=panel.querySelector('#'+key)||panel.querySelector('[data-inset-field="'+key+'"]');
+  if(typeof data?.[key+'Html']==='string'&&(data[key+'Html']||!data[key]))editor.innerHTML=clean(data[key+'Html']);else editor.textContent=data?.[key]??field.value;
+  const sync=()=>{field.value=editor.textContent;if(data){data[key]=field.value;data[key+'Html']=clean(editor.innerHTML)}schedule()};
+  field.value=editor.textContent;editor.oninput=sync;
+  const button=editor.previousElementSibling.querySelector('button');
+  button.onmousedown=e=>e.preventDefault();button.onclick=()=>{editor.focus();document.execCommand('italic',false);sync()};
+ });
+}
+
 function updateInsetControls(){
  const container=$('additionalInsets');container.replaceChildren();
  extraInsets.forEach((data,index)=>{
   const panel=$('firstInset').cloneNode(true);panel.removeAttribute('id');panel.className='inset-editor';
   const heading=document.createElement('p');heading.className='section-title';heading.textContent='Encart '+(index+2);panel.prepend(heading);
-  insetKeys.forEach(key=>{const field=panel.querySelector('#'+key);field.removeAttribute('id');field.value=data[key]||'';field.setAttribute('aria-label',field.closest('label').firstChild.textContent+' — encart '+(index+2));field.addEventListener('input',()=>{data[key]=field.value;schedule()})});
+  insetKeys.filter(key=>!key.endsWith('Html')).forEach(key=>{const field=panel.querySelector('#'+key);field.dataset.insetField=key;field.removeAttribute('id');field.value=data[key]||'';field.setAttribute('aria-label',field.closest('label').firstChild.textContent+' — encart '+(index+2));field.addEventListener('input',()=>{data[key]=field.value;schedule()})});
+  setupInsetRich(panel,data);
   const remove=panel.querySelector('#removeInset');remove.removeAttribute('id');remove.onclick=()=>{extraInsets.splice(index,1);updateInsetControls();render()};container.append(panel);
  });
 }
@@ -30529,7 +30541,7 @@ function render(){clearTimeout(timer);updatePhotoControls();area.replaceChildren
  if(s.fields.sectionTitle.trim()){const h=document.createElement('h2');h.textContent=s.fields.sectionTitle;queue.push(h)}
  queue.push(...textBlocks('introText'),...textBlocks('bodyText'));
  if($( 'quote').textContent.trim()){const q=document.createElement('blockquote');q.className='quote';q.innerHTML=clean(s.editors.quote);if(lineHeights.quote)applyLineHeight(q,lineHeights.quote);queue.push(q)}
- const pendingInsets=s.insets.map(data=>({...data,remaining:data.insetText.trim(),page:Math.min(99,Math.max(1,Number(data.insetPage)||1)),started:false})).filter(data=>data.remaining);
+ const pendingInsets=s.insets.map(data=>({...data,remaining:data.insetText.trim(),remainingHtml:data.insetTextHtml||undefined,page:Math.min(99,Math.max(1,Number(data.insetPage)||1)),started:false})).filter(data=>data.remaining);
  let page=0;
  do{page++;const sheet=document.createElement('article');sheet.className='sheet';sheet.style.setProperty('--paper',`url("${embeddedBackgrounds[s.pageBackgrounds[page]||s.background]}")`);sheet.innerHTML=logos;area.append(sheet);
  if(page===1){for(const [key,tag,cls] of [['category','div','category'],['title','h1','headline'],['subtitle','p','subtitle']]){if(s.fields[key]){const n=document.createElement(tag);n.className=cls;if(key==='title'){n.innerHTML=clean(s.editors.titleText);if(lineHeights.titleText)applyLineHeight(n,lineHeights.titleText)}else n.textContent=s.fields[key];sheet.append(n)}}const meta=document.createElement('div');meta.className='metadata';meta.textContent=[s.fields.author,s.fields.date].filter(Boolean).join(' | ');sheet.append(meta)}
@@ -30556,17 +30568,17 @@ function render(){clearTimeout(timer);updatePhotoControls();area.replaceChildren
   let insetRemaining=data.remaining;
   const inset=document.createElement('aside');inset.className='article-inset'+(data.insetSide==='left'?' left':'');
   inset.style.width=(['34','40','46'].includes(data.insetWidth)?data.insetWidth:'40')+'%';
-  const heading=document.createElement('h3');heading.textContent=data.insetTitle.trim()||'À noter';
-  if(data.started)heading.textContent+=' (suite)';
-  const text=document.createElement('p');text.textContent=insetRemaining;inset.append(heading,text);flow.append(inset);
+  const heading=document.createElement('h3');if(data.insetTitleHtml&&data.insetTitle.trim())heading.innerHTML=clean(data.insetTitleHtml);else heading.textContent=data.insetTitle.trim()||'À noter';
+  if(data.started)heading.append(' (suite)');
+  const text=document.createElement('p');if(typeof data.remainingHtml==='string')text.innerHTML=clean(data.remainingHtml);else text.textContent=insetRemaining;const originalText=text.cloneNode(true);insetRemaining=text.textContent;const setInsetText=end=>text.replaceChildren(...slice(originalText,0,end).childNodes);inset.append(heading,text);flow.append(inset);
   // Split very long sidebars at a word boundary while retaining all their text.
   if(inset.getBoundingClientRect().bottom+14>bottom){
    const stops=[...insetRemaining.matchAll(/\s+/g)].map(m=>m.index+m[0].length);
    let lo=0,hi=stops.length-1,best=0;
-   while(lo<=hi){const mid=(lo+hi)>>1;text.textContent=insetRemaining.slice(0,stops[mid]);if(inset.getBoundingClientRect().bottom+14<=bottom){best=stops[mid];lo=mid+1}else hi=mid-1}
+   while(lo<=hi){const mid=(lo+hi)>>1;setInsetText(stops[mid]);if(inset.getBoundingClientRect().bottom+14<=bottom){best=stops[mid];lo=mid+1}else hi=mid-1}
    // If no whole word fits below the photos, continue the inset on the next page.
    if(!best)inset.remove();
-   text.textContent=insetRemaining.slice(0,best);insetRemaining=insetRemaining.slice(best);
+   setInsetText(best);data.remainingHtml=slice(originalText,best,insetRemaining.length).innerHTML;insetRemaining=insetRemaining.slice(best);
   }else insetRemaining='';
   data.remaining=insetRemaining;if(inset.isConnected)data.started=true;
   linkify(text);
@@ -30623,11 +30635,11 @@ function removePageBreak(event){const marker=event.target.closest('[data-page-br
 $('bodyText').addEventListener('click',removePageBreak);
 $('bodyText').addEventListener('keydown',event=>{if(['Enter',' ','Backspace','Delete'].includes(event.key)&&event.target.matches('[data-page-break]'))removePageBreak(event)});
 $('expandBody').onclick=()=>{document.body.classList.add('body-editor-open');$('bodyText').focus()};$('collapseBody').onclick=()=>document.body.classList.remove('body-editor-open');document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('body-editor-open')});
-function restore(s){extraInsets=[];if(Array.isArray(s.insets)){const valid=s.insets.filter(data=>data&&typeof data==='object').map(data=>Object.fromEntries(insetKeys.map(key=>[key,typeof data[key]==='string'?data[key]:''])));s={...s,fields:{...s.fields,...valid[0]}};extraInsets=valid.slice(1)}updateInsetControls();lineHeights={};editors.forEach(id=>{const value=String(s.lineHeights?.[id]||'');if(['1','1.15','1.3','1.5','1.75','2'].includes(value))lineHeights[id]=value;document.querySelector('[data-editor="'+id+'"] [data-line-height]').value=lineHeights[id]||''});ids.forEach(id=>{if(typeof s.fields?.[id]==='string')$(id).value=s.fields[id]});if(typeof s.editors?.titleText!=='string')$('titleText').textContent=$('title').value;editors.forEach(id=>{if(typeof s.editors?.[id]==='string')$(id).innerHTML=clean(s.editors[id]);applyLineHeight($(id),lineHeights[id])});if(backgroundChoices.some(n=>n.value===s.background))defaultBackground=s.background;pageBackgrounds={};Object.entries(s.pageBackgrounds||{}).forEach(([page,value])=>{if(/^[1-9]\d*$/.test(page)&&Number(page)<=100&&backgroundChoices.some(n=>n.value===value))pageBackgrounds[page]=value});photoSettings=[];photoLinks=[];images=Array.from({length:Math.max(3,Math.min(s.images?.length||0,100))},(_,page)=>{const sources=Array.isArray(s.images?.[page])?s.images[page]:[s.images?.[page]];const valid=[];photoSettings[page]=[];photoLinks[page]=[];sources.forEach((src,i)=>{if(typeof src==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(src)){valid.push(src);photoLinks[page].push(webLink(typeof s.photoLinks?.[page]?.[i]==='string'?s.photoLinks[page][i]:'')||'');photoSettings[page].push(Object.hasOwn(photoPresets,s.photoSettings?.[page]?.[i])?s.photoSettings[page][i]:'medium')}});return valid});render()}
+function restore(s){extraInsets=[];if(Array.isArray(s.insets)){const valid=s.insets.filter(data=>data&&typeof data==='object').map(data=>Object.fromEntries(insetKeys.map(key=>[key,typeof data[key]==='string'?data[key]:''])));s={...s,fields:{...s.fields,...valid[0]}};extraInsets=valid.slice(1)}updateInsetControls();lineHeights={};editors.forEach(id=>{const value=String(s.lineHeights?.[id]||'');if(['1','1.15','1.3','1.5','1.75','2'].includes(value))lineHeights[id]=value;document.querySelector('[data-editor="'+id+'"] [data-line-height]').value=lineHeights[id]||''});ids.forEach(id=>{if(typeof s.fields?.[id]==='string')$(id).value=s.fields[id]});setupInsetRich($('firstInset'),s.insets?.[0]||s.fields);if(typeof s.editors?.titleText!=='string')$('titleText').textContent=$('title').value;editors.forEach(id=>{if(typeof s.editors?.[id]==='string')$(id).innerHTML=clean(s.editors[id]);applyLineHeight($(id),lineHeights[id])});if(backgroundChoices.some(n=>n.value===s.background))defaultBackground=s.background;pageBackgrounds={};Object.entries(s.pageBackgrounds||{}).forEach(([page,value])=>{if(/^[1-9]\d*$/.test(page)&&Number(page)<=100&&backgroundChoices.some(n=>n.value===value))pageBackgrounds[page]=value});photoSettings=[];photoLinks=[];images=Array.from({length:Math.max(3,Math.min(s.images?.length||0,100))},(_,page)=>{const sources=Array.isArray(s.images?.[page])?s.images[page]:[s.images?.[page]];const valid=[];photoSettings[page]=[];photoLinks[page]=[];sources.forEach((src,i)=>{if(typeof src==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(src)){valid.push(src);photoLinks[page].push(webLink(typeof s.photoLinks?.[page]?.[i]==='string'?s.photoLinks[page][i]:'')||'');photoSettings[page].push(Object.hasOwn(photoPresets,s.photoSettings?.[page]?.[i])?s.photoSettings[page][i]:'medium')}});return valid});render()}
 $('exportJson').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(state(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='newsletter.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('importJson').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{const s=JSON.parse(await e.target.files[0].text());if(!s.fields||!s.editors)throw Error();restore(s)}catch{alert('Fichier de newsletter invalide.')}e.target.value=''};
-$('addInset').onclick=()=>{extraInsets.push({insetTitle:'',insetText:'',insetPage:'1',insetSide:'right',insetWidth:'40'});updateInsetControls();$('additionalInsets').lastElementChild.querySelector('input').focus();schedule()};
-$('removeInset').onclick=()=>{$('insetText').value='';$('insetTitle').value='';render()};
+$('addInset').onclick=()=>{extraInsets.push({insetTitle:'',insetText:'',insetPage:'1',insetSide:'right',insetWidth:'40'});updateInsetControls();$('additionalInsets').lastElementChild.querySelector('[data-inset-rich]').focus();schedule()};
+$('removeInset').onclick=()=>{$('insetText').value='';$('insetTitle').value='';$('firstInset').querySelectorAll('[data-inset-rich]').forEach(editor=>editor.innerHTML='');render()};
 $('reset').onclick=()=>{if(confirm('Effacer le brouillon ?')){localStorage.removeItem('newsletter-draft');location.reload()}};
 $('print').onclick=async()=>{await document.fonts.ready;render();window.print()};
 function preparePrint(){
@@ -30643,6 +30655,7 @@ function preparePrint(){
 }
 window.addEventListener('beforeprint',preparePrint);
 window.addEventListener('afterprint',render);
+setupInsetRich($('firstInset'));
 try{const s=JSON.parse(localStorage.getItem('newsletter-draft')||'null');if(s)restore({fields:s,editors:s,background:s.background,pageBackgrounds:s.pageBackgrounds,photoSettings:s.photoSettings,photoLinks:s.photoLinks,images:s.images,insets:s.insets,lineHeights:s.lineHeights})}catch{}
 if(!$('date').value)$('date').value=new Date().toISOString().slice(0,10);
 document.fonts.ready.then(render);
@@ -30683,7 +30696,7 @@ async function buildWordDocument(){
   if(node.classList.contains('article-inset')){
    const r=node.getBoundingClientRect(),paper=sheet.getBoundingClientRect();
    const edge={style:D.BorderStyle.SINGLE,size:6,color:'7892AE',space:8};
-   paragraphs.push(new D.Paragraph({children:[new D.TextRun({text:node.querySelector('h3').textContent,bold:true,size:24}),new D.TextRun({break:1}),...runs(node.querySelector('p'))],
+   paragraphs.push(new D.Paragraph({children:[...runs(node.querySelector('h3')),new D.TextRun({break:1}),...runs(node.querySelector('p'))],
     frame:{type:'absolute',position:{x:Math.round((r.left-paper.left+16)*15),y:Math.round((r.top-paper.top+14)*15)},width:Math.round((r.width-32)*15),height:Math.round((r.height-28)*15),anchor:{horizontal:D.FrameAnchorType.PAGE,vertical:D.FrameAnchorType.PAGE},wrap:D.FrameWrap.AROUND,space:{horizontal:360,vertical:120}},
     border:{top:edge,bottom:edge,left:edge,right:edge},shading:{fill:'F2F5F9'},spacing:{after:0,line:280}}));return;
   }

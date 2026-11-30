@@ -145,8 +145,8 @@
         </div>
         <p class="section-title">Encarts latéraux</p>
         <div id="firstInset">
-        <label>Titre de l’encart<input id="insetTitle" maxlength="160" placeholder="À retenir, En pratique…" /></label>
-        <label>Texte de l’encart<textarea id="insetText" rows="6" placeholder="Saisissez le texte complémentaire…"></textarea><span class="field-note">L’encart apparaît dès qu’un texte est saisi. Sa hauteur s’adapte au contenu et le texte de l’article l’entoure.</span></label>
+        <label>Titre de l’encart<input type="hidden" id="insetTitle" /><span class="inset-format"><button type="button" data-inset-italic aria-label="Italique" title="Italique"><em>I</em></button></span><span class="rich-editor" style="display:block;min-height:40px" contenteditable="true" role="textbox" aria-label="Titre de l’encart" data-inset-rich="insetTitle"></span></label>
+        <label>Texte de l’encart<input type="hidden" id="insetText" /><span class="inset-format"><button type="button" data-inset-italic aria-label="Italique" title="Italique"><em>I</em></button></span><span class="rich-editor" style="display:block;min-height:120px" contenteditable="true" role="textbox" aria-label="Texte de l’encart" data-inset-rich="insetText"></span><span class="field-note">L’encart apparaît dès qu’un texte est saisi. Sa hauteur s’adapte au contenu et le texte de l’article l’entoure.</span></label>
         <div class="grid-two">
           <label>Page de début<input id="insetPage" type="number" min="1" max="99" value="1" /></label>
           <label>Côté<select id="insetSide"><option value="right">Droite</option><option value="left">Gauche</option></select></label>
