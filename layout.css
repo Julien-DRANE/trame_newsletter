@@ -71,3 +71,15 @@
 
 #aiStampSize{width:100%;padding:0;accent-color:#315b8f}
 #aiStampSizeValue{float:right;font-size:12px;color:#56769a}
+
+/* Listes : retrait commun et puces discrètes, dans l’éditeur et à l’impression. */
+.rich-editor ul,.rich-editor ol,.flow ul,.flow ol{padding-left:1.25em;list-style-position:outside}
+.rich-editor li,.flow li{margin:0 0 .25em;padding-left:.15em}
+/* Puce typographique : même ligne de base que le texte, abaissée de 0,06 em.
+   Le marqueur natif reste présent pour conserver la sémantique des listes. */
+.rich-editor ul>li,.flow ul>li{position:relative}
+.rich-editor ul>li::marker,.flow ul>li::marker{font-size:0}
+.rich-editor ul>li::before,.flow ul>li::before{content:"•";position:absolute;left:-1.1em;top:.06em;font-weight:400}
+.rich-editor ul>li[style*="list-style-type: none"]::before,.flow ul>li[style*="list-style-type: none"]::before{content:none}
+.rich-editor li>p,.rich-editor li>div,.flow li>p,.flow li>div{margin:0 0 .35em}
+.rich-editor li>p:last-child,.rich-editor li>div:last-child,.flow li>p:last-child,.flow li>div:last-child{margin-bottom:0}
